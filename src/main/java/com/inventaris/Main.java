@@ -1,17 +1,21 @@
-
 package com.inventaris;
 
 import com.inventaris.config.Database;
+import com.inventaris.view.DashboardFrame;
+import javax.swing.SwingUtilities;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println(
-            "=== SISTEM INVENTARIS BARANG ELEKTRONIK ===");
-
         Database.initializeDatabase();
 
-        System.out.println("R5-6 KELOMPOK 4 PBO");
+        SwingUtilities.invokeLater(() -> {
+            DashboardFrame dashboard =
+                    new DashboardFrame();
+
+            dashboard.setLocationRelativeTo(null);
+            dashboard.setVisible(true);
+        });
     }
 }

@@ -109,6 +109,20 @@ public class Database {
             stmt.execute(sqlBarang);
             stmt.execute(sqlBarangMasuk);
             stmt.execute(sqlBarangKeluar);
+            
+            
+            stmt.executeUpdate("""
+                INSERT OR IGNORE INTO kategori
+                (id, nama_kategori)
+                VALUES
+                (1, 'Laptop'),
+                (2, 'Monitor'),
+                (3, 'Printer'),
+                (4, 'Keyboard'),
+                (5, 'Mouse'),
+                (6, 'Lainnya')
+                """);
+
 
             System.out.println("Koneksi SQLite bisa");
             System.out.println("Tabel berhasil dimuat");

@@ -4,6 +4,16 @@
  */
 package com.inventaris.view;
 
+
+import com.inventaris.config.Database;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+
 /**
  *
  * @author azizah
@@ -15,9 +25,13 @@ public class BarangFrame extends javax.swing.JFrame {
     /**
      * Creates new form BarangFrame
      */
-    public BarangFrame() {
-        initComponents();
-    }
+    
+public BarangFrame() {
+    initComponents();
+    setLocationRelativeTo(null);
+    tampilkanBarang();
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,43 +42,235 @@ public class BarangFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtCari = new javax.swing.JTextField();
+        btnCari = new javax.swing.JButton();
+        txtKode = new javax.swing.JTextField();
+        txtNama = new javax.swing.JTextField();
+        txtKategoriId = new javax.swing.JTextField();
+        txtMerk = new javax.swing.JTextField();
+        txtStock = new javax.swing.JTextField();
+        txtHarga = new javax.swing.JTextField();
+        txtLokasi = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        btnTambah = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnReset = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblBarang = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Data Barang Elektronik");
         setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("DATA BARANG ELEKTRONIK");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 681, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 476, Short.MAX_VALUE)
-        );
+        jLabel2.setText("Kelola Inventaris Barang");
+
+        txtCari.setName("txtcari"); // NOI18N
+        txtCari.addActionListener(this::txtCariActionPerformed);
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(this::btnCariActionPerformed);
+
+        txtKode.addActionListener(this::txtKodeActionPerformed);
+
+        txtNama.addActionListener(this::txtNamaActionPerformed);
+
+        txtKategoriId.addActionListener(this::txtKategoriIdActionPerformed);
+
+        txtMerk.addActionListener(this::txtMerkActionPerformed);
+
+        txtStock.addActionListener(this::txtStockActionPerformed);
+
+        txtLokasi.addActionListener(this::txtLokasiActionPerformed);
+
+        jLabel3.setText("Lokasi Barang");
+
+        jLabel4.setText("Daftar Barang");
+
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(this::btnTambahActionPerformed);
+
+        btnEdit.setText("EDit");
+        btnEdit.addActionListener(this::btnEditActionPerformed);
+
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(this::btnHapusActionPerformed);
+
+        btnReset.setText("REset");
+        btnReset.addActionListener(this::btnResetActionPerformed);
+
+        tblBarang.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tblBarang.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblBarangMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tblBarang);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(13, 13, 13)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnCari))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(txtStock, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                                            .addComponent(txtKategoriId, javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtKode, javax.swing.GroupLayout.Alignment.LEADING))
+                                        .addGap(42, 42, 42)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtMerk)
+                                            .addComponent(txtHarga)
+                                            .addComponent(txtNama))
+                                        .addGap(486, 486, 486))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtLokasi, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(btnTambah)
+                                                .addGap(37, 37, 37)
+                                                .addComponent(btnEdit)
+                                                .addGap(28, 28, 28)
+                                                .addComponent(btnHapus)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(btnReset))
+                                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(393, 393, 393))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addGap(748, 748, 748)))))
+                .addGap(46, 46, 46))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtKategoriId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMerk, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHarga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(54, 54, 54)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtLokasi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnEdit)
+                    .addComponent(btnHapus)
+                    .addComponent(btnReset))
+                .addGap(28, 28, 28)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(221, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCariActionPerformed
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void txtKodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKodeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtKodeActionPerformed
+
+    private void txtNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNamaActionPerformed
+
+    private void txtKategoriIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKategoriIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtKategoriIdActionPerformed
+
+    private void txtMerkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMerkActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtMerkActionPerformed
+
+    private void txtStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtStockActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtStockActionPerformed
+
+    private void txtLokasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLokasiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtLokasiActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHapusActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditActionPerformed
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnResetActionPerformed
+
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+         // TODO add your handling code here:
+        tambahBarang();
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void tblBarangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBarangMouseClicked
+        // TODO add your handling code here:
+        pilihBarang();
+    }//GEN-LAST:event_tblBarangMouseClicked
 
     /**
      * @param args the command line arguments
@@ -92,6 +298,221 @@ public class BarangFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnReset;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable tblBarang;
+    private javax.swing.JTextField txtCari;
+    private javax.swing.JTextField txtHarga;
+    private javax.swing.JTextField txtKategoriId;
+    private javax.swing.JTextField txtKode;
+    private javax.swing.JTextField txtLokasi;
+    private javax.swing.JTextField txtMerk;
+    private javax.swing.JTextField txtNama;
+    private javax.swing.JTextField txtStock;
     // End of variables declaration//GEN-END:variables
+
+    
+    // End of variables declaration
+
+    // ===== METHOD CRUD BARANG =====
+
+    private int selectedId = -1;
+
+   
+private void tampilkanBarang() {
+
+    DefaultTableModel model = new DefaultTableModel(
+        new Object[]{
+            "ID", "Kode", "Nama", "Kategori",
+            "Merk", "Stok", "Harga", "Lokasi"
+        }, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    String sql = """
+        SELECT id, kode_barang, nama_barang,
+               kategori_id, merk, stok, harga, lokasi
+        FROM barang
+        ORDER BY id DESC
+        """;
+
+    try (Connection conn = Database.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("kode_barang"),
+                rs.getString("nama_barang"),
+                rs.getInt("kategori_id"),
+                rs.getString("merk"),
+                rs.getInt("stok"),
+                rs.getLong("harga"),
+                rs.getString("lokasi")
+            });
+        }
+
+        tblBarang.setModel(model);
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this,
+            "Gagal menampilkan barang: " + e.getMessage());
+    }
 }
+
+    
+   
+private void tambahBarang() {
+
+    String kode = txtKode.getText().trim();
+    String nama = txtNama.getText().trim();
+    String merk = txtMerk.getText().trim();
+    String lokasi = txtLokasi.getText().trim();
+
+   
+    if (kode.isEmpty() || nama.isEmpty()
+            || txtKategoriId.getText().trim().isEmpty()
+            || txtStock.getText().trim().isEmpty()
+            || txtHarga.getText().trim().isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Kode, Nama, Kategori, Stok, dan Harga wajib diisi");
+        return;
+    }
+
+    try {
+   
+        int kategoriId = Integer.parseInt(
+                txtKategoriId.getText().trim());
+
+        int stok = Integer.parseInt(
+                txtStock.getText().trim());
+
+        long harga = Long.parseLong(
+                txtHarga.getText().trim());
+
+        if (kategoriId <= 0 || stok < 0 || harga < 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Kategori harus valid, stok dan harga tidak bisa negatif");
+            return;
+        }
+
+        String sql = """
+            INSERT INTO barang
+            (kode_barang, nama_barang, kategori_id,
+             merk, stok, harga, lokasi)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """;
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, kode);
+            ps.setString(2, nama);
+            ps.setInt(3, kategoriId);
+            ps.setString(4, merk);
+            ps.setInt(5, stok);
+            ps.setLong(6, harga);
+            ps.setString(7, lokasi);
+
+            ps.executeUpdate();
+        }
+
+        JOptionPane.showMessageDialog(this,
+                "Barang berhasil ditambahkan!");
+
+        resetForm();
+        tampilkanBarang();
+
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this,
+                "Kategori, stok, dan harga harus berupa angka!");
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this,
+                "Gagal menambah barang: " + e.getMessage());
+    }
+}
+
+
+
+private void pilihBarang() {
+
+    int row = tblBarang.getSelectedRow();
+
+    if (row == -1) {
+        return;
+    }
+
+    int modelRow = tblBarang.convertRowIndexToModel(row);
+
+    DefaultTableModel model =
+            (DefaultTableModel) tblBarang.getModel();
+
+    selectedId = Integer.parseInt(
+            model.getValueAt(modelRow, 0).toString()
+    );
+
+    txtKode.setText(
+            model.getValueAt(modelRow, 1).toString());
+
+    txtNama.setText(
+            model.getValueAt(modelRow, 2).toString());
+
+    txtKategoriId.setText(
+            model.getValueAt(modelRow, 3).toString());
+
+    txtMerk.setText(
+            String.valueOf(
+                model.getValueAt(modelRow, 4) == null
+                ? "" : model.getValueAt(modelRow, 4)
+            )
+    );
+
+    txtStock.setText(
+            model.getValueAt(modelRow, 5).toString());
+
+    txtHarga.setText(
+            model.getValueAt(modelRow, 6).toString());
+
+    txtLokasi.setText(
+            String.valueOf(
+                model.getValueAt(modelRow, 7) == null
+                ? "" : model.getValueAt(modelRow, 7)
+            )
+    );
+}
+
+
+
+
+    private void hapusBarang() {
+
+    }
+
+    private void resetForm() {
+
+    }
+
+} // Penutup class BarangFrame
+
+
+
+
+
+
+
+
